@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroGerais - O ponto do fazendeiro</title>
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --primary-color: #2e7d32; /* Verde Agro */
+            --secondary-color: #f5f5f5; /* Fundo claro */
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+        }
+
+        /* Menu de Navegação */
+        header {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            max-height: 50px; 
+            width: auto;      
+            object-fit: contain;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #c8e6c9;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Sobre Nós (Missão, Visão e Valores) */
+        .sobre-nos {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .mvv-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .mvv-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .mvv-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .mvv-box p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .valores-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .valores-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .valores-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .valores-list li {
+            position: relative;
+            padding-left: 30px;
+            line-height: 1.5;
+        }
+
+        .valores-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Parceiros */
+        .parceiros-bg {
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            padding: 60px 5%;
+            margin-bottom: 80px;
+        }
+
+        .parceiros-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .parceiro-card {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            border-bottom: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .parceiro-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Contato & Endereço */
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-endereco h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .info-endereco p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .social-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .social-link:hover {
+            text-decoration: underline;
+        }
+
+        .mapa iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        /* Botão Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float img {
+            width: 35px;
+            height: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                background-color: var(--primary-color);
+                text-align: center;
+                padding: 20px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .mvv-container, .valores-list, .contato-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-float img {
+                width: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo"><img src="img/AgroGerais_SemFundo.png" alt="Logo AgroGerais"></a>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#parceiros">Parceiros</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div>
+            <h1>O Ponto do Fazendeiro no Norte de Minas</h1>
+            <p>Soluções completas em nutrição animal, adubos e sementes. Tecnologia e proximidade para o desenvolvimento da sua propriedade rural.</p>
+            <a href="#contato" class="btn">Fale com Nossos Especialistas</a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2>Quem Somos</h2>
+        <div class="sobre-nos">
+            
+            <div class="mvv-container">
+                <div class="mvv-box">
+                    <h3>Nossa Missão</h3>
+                    <p>Oferecer soluções completas em nutrição animal e insumos agrícolas, com atendimento próximo e especializado, ajudando o produtor rural de Buritizeiro, Pirapora e região do Norte de Minas a produzir mais e melhor, com rentabilidade e sustentabilidade.</p>
+                    <p>Ser o ponto de confiança do fazendeiro, entregando produtos de qualidade e orientação técnica que contribuam para o desenvolvimento da agropecuária regional.</p>
+                </div>
+                
+                <div class="mvv-box">
+                    <h3>Nossa Visão</h3>
+                    <p>Ser reconhecida como a principal referência em produtos de nutrição animal, adubos e sementes no Norte de Minas, pela confiança, pelo relacionamento com o produtor e pelos resultados gerados nas fazendas.</p>
+                    <p>Crescer de forma sustentável, ampliando a atuação iniciada em 2019 e consolidando a AgroGerais como “o ponto do fazendeiro” para tecnologia e soluções no campo.</p>
+                </div>
+            </div>
+
+            <div class="valores-box">
+                <h3>Nossos Valores</h3>
+                <ul class="valores-list">
+                    <li><strong>Proximidade com o produtor:</strong> Atender de forma simples, clara e respeitosa, entendendo a realidade de cada propriedade rural da região.</li>
+                    <li><strong>Qualidade e resultado:</strong> Trabalhar apenas com produtos e parceiros que entreguem desempenho comprovado em nutrição animal e agricultura.</li>
+                    <li><strong>Ética e confiança:</strong> Manter transparência em preços, orientações técnicas e prazos, construindo relações duradouras com clientes e fornecedores.</li>
+                    <li><strong>Compromisso com a sustentabilidade:</strong> Incentivar o uso correto de insumos e boas práticas de manejo, respeitando o meio ambiente do Norte de Minas.</li>
+                    <li><strong>Valorização da região:</strong> Priorizar o desenvolvimento da agropecuária local, contribuindo para geração de renda e fortalecimento do campo em Buritizeiro, Pirapora e municípios vizinhos.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="parceiros-bg" id="parceiros">
+        <section style="padding: 0; margin-bottom: 0;">
+            <h2>Nossos Parceiros</h2>
+            <div class="parceiros-container">
+                <div class="parceiro-card">Grupo Gera Agronegócios</div>
+                <div class="parceiro-card">RIZA Sementes</div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contato">
+        <h2>Onde Estamos</h2>
+        <div class="contato-container">
+            <div class="info-endereco">
+                <h3>Visite a AgroGerais</h3>
+                <p><strong>Região de Atendimento:</strong> Buritizeiro, Pirapora e região do Norte de Minas Gerais.</p>
+                <p><strong>Contato:</strong> Geovane Sena</p>
+                <p><strong>WhatsApp:</strong> (38) 99944-2152</p>
+                <p><strong>Instagram:</strong> <a href="https://instagram.com/Agrogeraiss" target="_blank" class="social-link">@Agrogeraiss</a></p>
+                <br>
+                <p>Venha tomar um café conosco e descobrir como podemos ajudar a alavancar a rentabilidade da sua fazenda.</p>
+            </div>
+            <div class="mapa">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15444.606346746813!2d-44.954753!3d-17.348123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xaa27d3c0e3532f%3A0xc3c9a62657e3f221!2sBuritizeiro%2C%20MG!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 AgroGerais. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/5538999442152?text=Olá!%20Vim%20pelo%20site%20da%20AgroGerais%20e%20gostaria%20de%20mais%20informações." class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <img src="img/whatsapp.png" alt="WhatsApp AgroGerais">
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
